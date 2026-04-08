@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0"><i class="fas fa-brain me-2"></i>Stress & Anxiety Prediction</h2>
+                    <p class="mb-0 mt-2">Enter your physiological data for analysis</p>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST" id="predictionForm">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="blood_pressure" class="form-label fw-bold">Blood Pressure (mmHg)</label>
+                                    <input type="number" class="form-control form-control-lg" id="blood_pressure" 
+                                           name="blood_pressure" value="{{bp}}" required
+                                           placeholder="e.g., 120">
+                                    <div class="form-text">Normal range: 90-120 mmHg</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="oxygen" class="form-label fw-bold">Oxygen Saturation (SpO2 %)</label>
+                                    <input type="number" class="form-control form-control-lg" id="oxygen" 
+                                           name="oxygen" value="{{oxy}}" step="0.1" required
+                                           placeholder="e.g., 98.5">
+                                    <div class="form-text">Normal range: 95-100%</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="temperature" class="form-label fw-bold">Body Temperature (°C)</label>
+                                    <input type="number" class="form-control form-control-lg" id="temperature" 
+                                           name="temperature" value="{{temp}}" step="0.1" required
+                                           placeholder="e.g., 36.6">
+                                    <div class="form-text">Normal range: 36.1-37.2°C</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="heartbeat" class="form-label fw-bold">Heart Rate (bpm)</label>
+                                    <input type="number" class="form-control form-control-lg" id="heartbeat" 
+                                           name="heartbeat" value="{{hb}}" required
+                                           placeholder="e.g., 72">
+                                    <div class="form-text">Normal range: 60-100 bpm</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="sweat" class="form-label fw-bold">Sweat Level</label>
+                                    <input type="number" class="form-control form-control-lg" id="sweat" 
+                                           name="sweat" value="{{sweat}}" required
+                                           placeholder="e.g., 1500">
+                                    <div class="form-text">Range: 0-4000</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ecg" class="form-label fw-bold">ECG Reading</label>
+                                    <input type="number" class="form-control form-control-lg" id="ecg" 
+                                           name="ecg" value="{{ecg}}" required
+                                           placeholder="e.g., 500">
+                                    <div class="form-text">Range: 200-800</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3">
+                                <i class="fas fa-calculator me-2"></i>Analyze & Predict
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

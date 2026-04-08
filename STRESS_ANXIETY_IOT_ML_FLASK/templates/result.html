@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header text-white text-center py-4 
+                    {% if result == 'Normal' %}bg-success
+                    {% elif result == 'Stress' %}bg-warning
+                    {% else %}bg-danger{% endif %}">
+                    <h2 class="mb-0"><i class="fas fa-chart-line me-2"></i>Prediction Result</h2>
+                </div>
+                <div class="card-body p-5 text-center">
+                    <!-- Result Icon -->
+                    <div class="result-icon mb-4">
+                        {% if result == 'Normal' %}
+                        <i class="fas fa-smile fa-5x text-success"></i>
+                        {% elif result == 'Stress' %}
+                        <i class="fas fa-exclamation-triangle fa-5x text-warning"></i>
+                        {% else %}
+                        <i class="fas fa-heartbeat fa-5x text-danger"></i>
+                        {% endif %}
+                    </div>
+
+                    <!-- Result Text -->
+                    <h1 class="display-4 fw-bold mb-3 
+                        {% if result == 'Normal' %}text-success
+                        {% elif result == 'Stress' %}text-warning
+                        {% else %}text-danger{% endif %}">
+                        {{ result }}
+                    </h1>
+
+                    <!-- Confidence -->
+                    <!-- <div class="confidence-level mb-4">
+                        <h4 class="text-muted">Confidence Level: {{ confidence }}%</h4>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar 
+                                {% if result == 'Normal' %}bg-success
+                                {% elif result == 'Stress' %}bg-warning
+                                {% else %}bg-danger{% endif %}" 
+                                style="width: {{ confidence }}%">
+                            </div>
+                        </div>
+                    </div> -->
+                     
+                    <!-- Input Data Summary -->
+                    <div class="input-summary mb-5">
+                        <h5 class="mb-3">Input Parameters</h5>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <small class="text-muted">Blood Pressure</small>
+                                        <h6>{{ input_data.bp }} mmHg</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <small class="text-muted">Oxygen</small>
+                                        <h6>{{ input_data.ox }}%</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <small class="text-muted">Temperature</small>
+                                        <h6>{{ input_data.temp }}°C</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <small class="text-muted">Heart Rate</small>
+                                        <h6>{{ input_data.hb }} bpm</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <small class="text-muted">Sweat Level</small>
+                                        <h6>{{ input_data.sw }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <small class="text-muted">ECG</small>
+                                        <h6>{{ input_data.ecg }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="recommendations mb-4">
+                        <h5 class="mb-3">Recommendations</h5>
+                        {% if result == 'Normal' %}
+                        <div class="alert alert-success">
+                            <p class="mb-0">Great! Your physiological parameters indicate normal stress levels. Maintain your healthy lifestyle with regular exercise and proper sleep.</p>
+                        </div>
+                        {% elif result == 'Stress' %}
+                        <div class="alert alert-warning">
+                            <p class="mb-0">You're showing signs of stress. Consider practicing relaxation techniques, taking breaks, and maintaining a balanced routine.</p>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-danger">
+                            <p class="mb-0">High anxiety levels detected. Please consider consulting a healthcare professional and practice stress management techniques.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons d-flex gap-3 justify-content-center">
+                        <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-redo me-2"></i>New Prediction
+                        </a>
+                        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-history me-2"></i>View History
+                        </a>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

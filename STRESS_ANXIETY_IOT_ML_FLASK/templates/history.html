@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-5 fw-bold">Prediction History</h1>
+                <a href="{{ url_for('predict') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>New Prediction
+                </a>
+            </div>
+
+            {% if predictions %}
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Your Previous Predictions</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Blood Pressure</th>
+                                    <th>Oxygen</th>
+                                    <th>Temperature</th>
+                                    <th>Heart Rate</th>
+                                    <th>Sweat</th>
+                                    <th>ECG</th>
+                                    <th>Result</th>
+                                    <!-- <th>Confidence</th> -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pred in predictions %}
+                                <tr>
+                                    <td>{{ pred['created_at'] }}</td>
+                                    <td>{{ pred['blood_pressure'] }} mmHg</td>
+                                    <td>{{ pred['oxygen'] }}%</td>
+                                    <td>{{ pred['temperature'] }}°C</td>
+                                    <td>{{ pred['heartbeat'] }} bpm</td>
+                                    <td>{{ pred['sweat'] }}</td>
+                                    <td>{{ pred['ecg'] }}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if pred['prediction_result'] == 'Normal' %}bg-success
+                                            {% elif pred['prediction_result'] == 'Stress' %}bg-warning
+                                            {% else %}bg-danger{% endif %}">
+                                            {{ pred['prediction_result'] }}
+                                        </span>
+                                    </td>
+                                    <!-- <td>{{ pred['confidence'] }}%</td> -->
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-history fa-4x text-muted mb-3"></i>
+                <h3 class="text-muted">No Prediction History</h3>
+                <p class="text-muted">You haven't made any predictions yet.</p>
+                <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-brain me-2"></i>Make Your First Prediction
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

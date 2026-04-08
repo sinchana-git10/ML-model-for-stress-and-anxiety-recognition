@@ -1,0 +1,76 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+*.dylib
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually .gitignore for PyInstaller
+#   git keep the first one if you trust it.
+#  Please move their contents to .gitignore please check
+# .gitignore before PyInstaller.
+build/
+out/
+
+# Documentation
+docs/_build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Misc
+.gitattributes
+.gitmodules
+
+# Project specific ignores
+*.pkl
+*.db
+*.csv  # dataset.csv if sensitive/large
+users.db
+venv/
+models/*.pkl  # keep root if any
+BACKEND/*.pkl
+__pycache__/
+*.png  # optional, keep charts if needed
+

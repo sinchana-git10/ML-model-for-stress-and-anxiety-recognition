@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Predict Stress & Anxiety with ML</h1>
+                <p class="lead mb-4">Our advanced machine learning system analyzes physiological data to detect stress and anxiety levels, helping you take proactive steps towards better mental health.</p>
+                <div class="d-flex gap-3">
+                    {% if not session.user_id %}
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">Get Started</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+                    {% else %}
+                    <a href="{{ url_for('predict') }}" class="btn btn-light btn-lg">Make Prediction</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg">Dashboard</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://thumbs.dreamstime.com/b/yellow-sticky-note-mental-health-written-clipped-binder-clip-to-wooden-frame-shaped-like-human-head-profile-373927978.jpg" alt="Mental Health" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">How It Works</h2>
+            <p class="lead">Our system uses multiple physiological parameters for accurate prediction</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-heart-pulse fa-3x text-primary"></i>
+                    </div>
+                    <h4>Heart Rate Monitoring</h4>
+                    <p>Analyzes heartbeat patterns to detect stress-induced variations</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-thermometer-half fa-3x text-primary"></i>
+                    </div>
+                    <h4>Body Temperature</h4>
+                    <p>Monitors temperature changes associated with anxiety states</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-lungs fa-3x text-primary"></i>
+                    </div>
+                    <h4>Oxygen Levels</h4>
+                    <p>Tracks SpO2 levels for comprehensive health assessment</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 fw-bold mb-4">About Our Project</h2>
+                <p class="mb-4">This project leverages machine learning to predict stress and anxiety levels based on physiological data. Our model has been trained on extensive datasets to provide accurate predictions.</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Real-time prediction</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Secure user accounts</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Prediction history tracking</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>User-friendly interface</li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Parameters We Analyze</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Blood Pressure (mmHg)</li>
+                            <li class="list-group-item">Oxygen Saturation (SpO2 %)</li>
+                            <li class="list-group-item">Body Temperature (°C)</li>
+                            <li class="list-group-item">Heart Rate (bpm)</li>
+                            <li class="list-group-item">Sweat Levels (0-4000)</li>
+                            <li class="list-group-item">ECG Readings (200-800)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
